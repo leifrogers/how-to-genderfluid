@@ -183,8 +183,9 @@ would need reprinting on its own schedule anyway.
 
 ## CI
 
-`build.yml` — verification gate, build, artifact upload on every push; GitHub
-Pages deploy on `main`; attaches both PDFs to any tag you push as a release.
+`build.yml` — verification gate, build, artifact upload on every push; optional
+GitHub Pages deploy on `main` when the `ENABLE_GITHUB_PAGES` repository variable
+is set to `true`; attaches both PDFs to any tag you push as a release.
 
 `sources.yml` — Mondays, 13:00 UTC. Checks every URL and every section's
 staleness, and opens an issue if either needs a person.
