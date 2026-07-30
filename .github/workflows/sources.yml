@@ -1,0 +1,64 @@
+name: sources
+
+# A dead link here is not a broken-link problem. It usually means a policy
+# page moved or an agency restructured, which means the underlying facts
+# may have moved too. This runs weekly so that surfaces without anyone
+# remembering to look.
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"   # Mondays, 13:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install PyYAML
+
+      - name: Check source URLs
+        id: links
+        run: |
+          python3 build/linkcheck.py | tee /tmp/links.txt
+        continue-on-error: true
+
+      # --report exits 0 always; use the gate so outcome reflects staleness.
+      - name: Staleness report
+        id: stale
+        run: |
+          python3 build/verify.py | tee /tmp/stale.txt
+        continue-on-error: true
+
+      - name: Open an issue if anything needs a human
+        if: steps.links.outcome == 'failure' || steps.stale.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const links = fs.readFileSync('/tmp/links.txt', 'utf8');
+            const stale = fs.readFileSync('/tmp/stale.txt', 'utf8');
+            const body = [
+              'Weekly source check found something that needs a person.',
+              '',
+              '### Links', '```', links.trim(), '```',
+              '', '### Section staleness', '```', stale.trim(), '```',
+              '',
+              'A moved URL usually means the page was rewritten. Re-read it',
+              'before updating `sources/sources.yml` — and if the facts',
+              'changed, update the section and its `verified:` date too.'
+            ].join('\n');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Source check — ${new Date().toISOString().slice(0,10)}`,
+              body,
+              labels: ['sources']
+            });

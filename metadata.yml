@@ -1,0 +1,11 @@
+title: "How to Genderfluid"
+subtitle: "a working manual"
+edition: "v1"
+tagline: "for the fluid, the curious, and the people who love us"
+# Printed page trim. Changing this means changing style/print.css @page
+# and the constants in build/impose.py — they are not derived from here.
+trim: "5.5in x 8.5in (half-letter)"
+license: "CC BY-NC-SA 4.0"
+# Linked from dist/index.html. Web output only — the print PDFs never carry it.
+# Leave blank to omit the link entirely.
+repo: "https://github.com/leifrogers/how-to-genderfluid"

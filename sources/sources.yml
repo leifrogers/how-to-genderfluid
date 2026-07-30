@@ -1,0 +1,471 @@
+# sources.yml — the citation registry.
+#
+# This file is the single source of truth for two things:
+#   1. The SOURCES section printed in the back of the zine (build/render_sources.py)
+#   2. The automated link check that runs weekly in CI (build/linkcheck.py)
+#
+# Adding a citation here adds it to the printed zine AND puts it under
+# automated monitoring. Do not hand-edit content/91-sources.md — the
+# {{SOURCES}} token in that file is replaced at build time.
+#
+# Fields:
+#   id        unique slug, referenced nowhere else but useful in diffs
+#   title     as printed
+#   author    optional, for studies
+#   publisher organization
+#   url       checked weekly; omit only for things with no stable URL
+#   kind      primary | agency | advocacy | study | press | community
+#   date      date of the source itself (publication / enactment / decision)
+#   accessed  when a human last actually opened it and read it
+#   sections  which content files cite it — drives grouping in the printout
+#   note      printed after the citation, in the zine's voice, optional
+#
+# "kind" matters: primary and agency sources are what a clerk, lawyer, or
+# HR department will accept. press is listed only where it is the sole
+# public record of something.
+
+policy:
+  # A section's `verified:` date may not be older than this many days
+  # at build time, by volatility tier. Enforced by build/verify.py.
+  max_age_days:
+    high: 45
+    medium: 180
+    low: 730
+  # Link check failures at or above this tier fail CI rather than warn.
+  linkcheck_strict_kinds: [primary, agency, study]
+
+sources:
+
+  # ---- Federal policy, underlying Sections 6, 7, 9 -----------------------
+
+  - id: eo-14168
+    title: >-
+      Executive Order 14168, "Defending Women From Gender Ideology Extremism
+      and Restoring Biological Truth to the Federal Government"
+    publisher: Federal Register
+    url: https://www.federalregister.gov/documents/2025/01/30/2025-02090/defending-women-from-gender-ideology-extremism-and-restoring-biological-truth-to-the-federal
+    kind: primary
+    date: 2025-01-20
+    accessed: 2026-07-30
+    sections: [07-documents, 10-public, 12-mental]
+    note: >-
+      The order everything downstream refers back to. Short. Worth reading in
+      the original rather than through coverage of it.
+
+  # ---- Section 1 — Foundations -----------------------------------------
+
+  - id: williams-nonbinary-2021
+    title: Nonbinary LGBTQ Adults in the United States
+    author: Wilson BDM, Meyer IH
+    publisher: Williams Institute, UCLA School of Law
+    url: https://williamsinstitute.law.ucla.edu/publications/nonbinary-lgbtq-adults-us/
+    kind: study
+    date: 2021-06
+    accessed: 2026-07-30
+    sections: [02-foundations]
+    note: >-
+      Source of the 1.2 million figure. Read the methods: samples come from
+      the Generations and TransPop studies, both LGBTQ-identified, ages 18-60.
+      That makes it a floor, not a headcount.
+
+  # ---- Section 4 — Body and care ---------------------------------------
+
+  - id: peitzmeier-2017
+    title: >-
+      Health impact of chest binding among transgender adults: a
+      community-engaged, cross-sectional study
+    author: Peitzmeier SM, Gardner IH, Weinand J, Corbet A, Acevedo K
+    publisher: "Culture, Health & Sexuality 19(1):64-75"
+    url: https://doi.org/10.1080/13691058.2016.1191675
+    kind: study
+    date: 2017-01
+    accessed: 2026-07-30
+    sections: [05-body]
+    note: >-
+      Every binding percentage in this zine comes from here. n=1,800,
+      self-selected online sample. PubMed ID 27300085.
+
+  - id: peitzmeier-careseeking
+    title: Chest Binding and Care Seeking Among Transmasculine Adults
+    author: Peitzmeier SM et al.
+    publisher: Transgender Health
+    url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6298447/
+    kind: study
+    date: 2017
+    accessed: 2026-07-30
+    sections: [05-body]
+    note: >-
+      Follow-on study. Useful on why people don't raise binding symptoms
+      with providers even when they want to.
+
+  - id: point-of-pride
+    title: Binder and gaff safety guidance, and free garment programs
+    publisher: Point of Pride
+    url: https://www.pointofpride.org
+    kind: community
+    accessed: 2026-07-30
+    sections: [05-body, 06-cost, 13-resources]
+
+  - id: glma
+    title: Provider directory
+    publisher: "GLMA: Health Professionals Advancing LGBTQ+ Equality"
+    url: https://www.glma.org
+    kind: community
+    accessed: 2026-07-30
+    sections: [05-body, 13-resources]
+
+  - id: howard-brown
+    title: LGBTQ health care, sliding scale
+    publisher: Howard Brown Health
+    url: https://howardbrown.org
+    kind: community
+    accessed: 2026-07-30
+    sections: [05-body, 07-documents, 13-resources]
+
+  # ---- Section 5 — Cost -------------------------------------------------
+
+  - id: ila-online
+    title: Name change forms, fee waiver application, self-help guides
+    publisher: Illinois Legal Aid Online
+    url: https://www.illinoislegalaid.org
+    kind: agency
+    accessed: 2026-07-30
+    sections: [06-cost]
+    note: Fee figures change. This is the live version; the zine's are not.
+
+  # ---- Section 6 — Documents: passports --------------------------------
+
+  - id: state-dept-sex-marker
+    title: Sex Markers in Passports
+    publisher: US Department of State
+    url: https://travel.state.gov/content/travel/en/passports/passport-help/sex-marker.html
+    kind: primary
+    accessed: 2026-07-30
+    sections: [07-documents]
+    note: The government's own current statement of the policy. Short.
+
+  - id: lambda-id-faq
+    title: Passport and Identity Document Information for the Transgender Community
+    publisher: Lambda Legal
+    url: https://lambdalegal.org/trans-id-guidance-faq/
+    kind: advocacy
+    date: 2026-03-16
+    accessed: 2026-07-30
+    sections: [07-documents, 13-resources]
+    note: Updated as litigation moves. Check the date at the top of the page.
+
+  - id: a4te-passports
+    title: "Know Your Rights: Passports"
+    publisher: Advocates for Transgender Equality
+    url: https://transequality.org/documents/know-your-rights-passports
+    kind: advocacy
+    accessed: 2026-07-30
+    sections: [07-documents, 10-public, 13-resources]
+    note: >-
+      Also the source for this zine's TSA PreCheck and Global Entry advice.
+
+  - id: aclu-orr-qa
+    title: "Q&A: Orr v. Trump"
+    publisher: American Civil Liberties Union
+    url: https://www.aclu.org/trumps-assault-on-transgender-rights/qa-orr-v-trump
+    kind: advocacy
+    accessed: 2026-07-30
+    sections: [07-documents]
+
+  - id: aclu-orr-case
+    title: Orr v. Trump — case page and docket
+    publisher: American Civil Liberties Union
+    url: https://www.aclu.org/cases/orr-v-trump
+    kind: primary
+    accessed: 2026-07-30
+    sections: [07-documents]
+    note: >-
+      Full docket, including the district court injunction of June 17, 2025
+      and the Supreme Court's stay of November 6, 2025.
+
+  - id: hrc-travel
+    title: Travel and Passport Rights for Transgender People
+    publisher: Human Rights Campaign
+    url: https://www.hrc.org/resources/travel-passport-rights-for-transgender-people
+    kind: advocacy
+    date: 2026-04
+    accessed: 2026-07-30
+    sections: [07-documents]
+
+  - id: immigration-equality-faq
+    title: "Gender EO: FAQs on Forms and Documents"
+    publisher: Immigration Equality
+    url: https://immigrationequality.org
+    kind: advocacy
+    date: 2026-01
+    accessed: 2026-07-30
+    sections: [07-documents]
+    note: The one to use if immigration status is also in play.
+
+  - id: nafsa-x-marker
+    title: X Gender Marker Passport Advising Resource
+    publisher: "NAFSA: Association of International Educators"
+    url: https://www.nafsa.org/professional-resources/browse-by-interest/x-gender-marker-passport-advising-resource
+    kind: advocacy
+    date: 2025-11
+    accessed: 2026-07-30
+    sections: [07-documents]
+    note: >-
+      Source of the October 14, 2025 CBP APIS change and the carrier-default
+      detail. Written for advisers, plain enough to use directly.
+
+  # ---- Section 6 — Documents: state IDs --------------------------------
+
+  - id: map-id-laws
+    title: "Equality Maps: Identity Document Laws and Policies"
+    publisher: Movement Advancement Project
+    url: https://mapresearch.org/equality-map/identity-document-laws-and-policies/
+    kind: advocacy
+    accessed: 2026-07-30
+    sections: [07-documents, 13-resources]
+    note: >-
+      Carries a "data as of" date on its face. Check that date before you
+      check anything else.
+
+  - id: map-updates
+    title: LGBTQ Equality Maps Updates (monthly log)
+    publisher: Movement Advancement Project
+    url: https://lgbtmap.medium.com
+    kind: advocacy
+    accessed: 2026-07-30
+    sections: [07-documents, 10-public]
+    note: >-
+      Running log of what changed and when. Kansas SB244 (Feb 18, 2026),
+      Indiana's BMV rule (Feb 12, 2026), Oklahoma HJR1032 (Mar 3, 2026) and
+      Mississippi SB2322 (Apr 8, 2026) are all recorded here.
+
+  - id: ila-gender-markers
+    title: Updating sex and gender markers on identification
+    publisher: Illinois Legal Aid Online
+    url: https://www.illinoislegalaid.org/legal-information/can-i-change-gender-my-id-and-other-records
+    kind: agency
+    accessed: 2026-07-30
+    sections: [07-documents]
+    note: >-
+      Source of the Illinois license/state-ID matching rule and the note on
+      X markers and foreign entry.
+
+  - id: il-sos
+    title: Gender Designation Change form and current fees
+    publisher: Illinois Secretary of State
+    url: https://www.ilsos.gov
+    kind: agency
+    accessed: 2026-07-30
+    sections: [07-documents]
+
+  # ---- Section 6 — Documents: workplace --------------------------------
+
+  - id: bostock
+    title: Bostock v. Clayton County, 590 U.S. 644
+    publisher: Supreme Court of the United States
+    url: https://www.supremecourt.gov/opinions/19pdf/17-1618_hfci.pdf
+    kind: primary
+    date: 2020-06-15
+    accessed: 2026-07-30
+    sections: [07-documents]
+
+  - id: selina-s
+    title: Selina S. v. Driscoll, EEOC Appeal No. 2025003976
+    publisher: Equal Employment Opportunity Commission
+    url: https://www.eeoc.gov/federal-sector/decisions
+    kind: primary
+    date: 2026-02-26
+    accessed: 2026-07-30
+    sections: [07-documents]
+    note: 2-1, Commissioner Kotagal dissenting.
+
+  - id: lusardi
+    title: Lusardi v. Department of the Army, EEOC Appeal No. 0120133395
+    publisher: Equal Employment Opportunity Commission
+    url: https://www.eeoc.gov/federal-sector/decisions
+    kind: primary
+    date: 2015-04-01
+    accessed: 2026-07-30
+    sections: [07-documents]
+    note: The decision Selina S. overturned. Worth reading alongside it.
+
+  - id: nwlc-restrooms
+    title: Title VII Protects Transgender Workers' Access to Restrooms
+    publisher: National Women's Law Center
+    url: https://nwlc.org/resource/title-vii-protects-transgender-workers-access-to-restrooms/
+    kind: advocacy
+    date: 2026-03
+    accessed: 2026-07-30
+    sections: [07-documents]
+    note: >-
+      The clearest published explanation of why the EEOC decision changes
+      enforcement without changing the law.
+
+  - id: idhr
+    title: Illinois Human Rights Act (775 ILCS 5) — complaint filing
+    publisher: Illinois Department of Human Rights
+    url: https://dhr.illinois.gov
+    kind: agency
+    accessed: 2026-07-30
+    sections: [07-documents, 08-encounter]
+
+  # ---- Section 9 — Public space ----------------------------------------
+
+  - id: map-bathrooms
+    title: >-
+      Equality Maps: Bans on Transgender People Using Public Bathrooms
+      and Facilities
+    publisher: Movement Advancement Project
+    url: https://mapresearch.org/equality-map/bans-on-transgender-people-using-public-bathrooms-and-facilities-according-to-their-gender-identity/
+    kind: advocacy
+    accessed: 2026-07-30
+    sections: [10-public]
+    note: Dated on its face. Check before crossing a state line.
+
+  - id: idaho-hb752
+    title: Idaho House Bill 752 (2026)
+    publisher: Idaho Legislature
+    url: https://legislature.idaho.gov
+    kind: primary
+    date: 2026-03-30
+    accessed: 2026-07-30
+    sections: [10-public]
+    note: Signed March 30, 2026. Effective July 1, 2026.
+
+  - id: doe-v-labrador
+    title: Jane Doe et al. v. Labrador et al.
+    publisher: US District Court for the District of Idaho
+    kind: primary
+    date: 2026-06-16
+    accessed: 2026-07-30
+    sections: [10-public]
+    note: >-
+      Preliminary injunction and provisional class certification granted
+      June 16, 2026.
+
+  - id: aclu-idaho-hub
+    title: Idaho Bathroom Law Resource Hub
+    publisher: ACLU of Idaho
+    url: https://www.acluidaho.org/idaho-bathroom-law-resource-hub/
+    kind: advocacy
+    accessed: 2026-07-30
+    sections: [10-public]
+    note: >-
+      Maintained specifically to track what the injunction currently permits.
+      If you are in or traveling to Idaho, this page, not this zine.
+
+  - id: lambda-idaho-ruling
+    title: Judge Blocks Idaho Law Criminalizing Transgender People's Bathroom Access
+    publisher: Lambda Legal
+    url: https://lambdalegal.org/newsroom/jackson-edney_id_20260616_judge-blocks-idaho-law-criminalizing-trans-bathroom-access/
+    kind: advocacy
+    date: 2026-06-16
+    accessed: 2026-07-30
+    sections: [10-public]
+
+  - id: kansas-sb244
+    title: Kansas Senate Bill 244 (2026)
+    publisher: Kansas Legislature
+    url: https://www.kslegislature.gov
+    kind: primary
+    date: 2026-02-18
+    accessed: 2026-07-30
+    sections: [07-documents, 10-public]
+    note: >-
+      Enacted over veto. Bathroom restrictions, the multi-occupancy
+      gender-neutral restroom ban, and the license-rescission provision.
+
+  - id: findlaw-bathroom
+    title: Transgender Bathroom Laws by State
+    publisher: FindLaw
+    url: https://www.findlaw.com/lgbtq-law/transgender-people-and-bathroom-access-laws.html
+    kind: press
+    date: 2026-07
+    accessed: 2026-07-30
+    sections: [10-public]
+    note: >-
+      Plain-language state table including which laws are currently enjoined.
+      Secondary; use MAP for the authoritative status.
+
+  - id: tsa-gender
+    title: Transgender, Non-Binary, and Gender Nonconforming Passengers
+    publisher: Transportation Security Administration
+    url: https://www.tsa.gov/travel/tsa-cares/gender-diversity/transgendernon-binarygender-nonconforming
+    kind: agency
+    accessed: 2026-07-30
+    sections: [10-public]
+    note: TSA's own description of scanner procedure, pat-downs, and PreCheck.
+
+  - id: refuge-restrooms
+    title: Crowdsourced all-gender restroom locations
+    publisher: Refuge Restrooms
+    url: https://www.refugerestrooms.org
+    kind: community
+    accessed: 2026-07-30
+    sections: [10-public]
+
+  # ---- Section 11 — Mental health --------------------------------------
+
+  - id: lifeline-988
+    title: 988 Suicide & Crisis Lifeline
+    publisher: SAMHSA
+    url: https://988lifeline.org
+    kind: agency
+    accessed: 2026-07-30
+    sections: [12-mental]
+
+  - id: trans-lifeline
+    title: Trans Lifeline — 877-565-8860
+    publisher: Trans Lifeline
+    url: https://translifeline.org
+    kind: community
+    accessed: 2026-07-30
+    sections: [12-mental]
+    note: Check the site for current hours; coverage is not guaranteed 24/7.
+
+  - id: trevor
+    title: The Trevor Project — 866-488-7386
+    publisher: The Trevor Project
+    url: https://www.thetrevorproject.org
+    kind: community
+    accessed: 2026-07-30
+    sections: [12-mental]
+
+  - id: congress-988-letters
+    title: Congressional letters to HHS on restoring 988 Press 3 services
+    publisher: US House of Representatives
+    url: https://moulton.house.gov/sites/evo-subsites/moulton.house.gov/files/evo-media-document/988-lgbtq-may-letter.pdf
+    kind: primary
+    date: 2026-05-07
+    accessed: 2026-07-30
+    sections: [12-mental]
+    note: >-
+      The February 11, 2026 letter records the $33.1 million FY2026
+      appropriation and the congressional directive. SAMHSA's June 9, 2026
+      response, describing implementation "while ensuring compliance with
+      Executive Order 14168," was reported publicly rather than published.
+
+  - id: lambda-elder
+    title: LGBTQ elder care and advance planning materials
+    publisher: Lambda Legal
+    url: https://lambdalegal.org
+    kind: advocacy
+    accessed: 2026-07-30
+    sections: [12-mental]
+
+# Claims that rest on community consensus rather than a citable study.
+# Printed verbatim in the "what isn't cited" note at the end of SOURCES.
+uncited:
+  - >-
+    The eight-hour binding ceiling and the rest-day rule. These come from the
+    convergent practice of the community health organizations listed above,
+    not from a trial. They are the best available guidance and they are not
+    research findings, and you should know which is which.
+  - >-
+    Cut from an earlier draft for lack of a source: a description of how
+    airport body scanners select a gender setting. TSA's published material
+    describes an officer making a binary selection, and TSA also announced a
+    gender-neutral scanner algorithm in 2022 with nationwide deployment
+    stated for 2023. Whether that deployment survived the 2025 policy changes
+    is not something this zine could verify. Section 9 therefore describes
+    what happens to travelers and not why.

@@ -1,0 +1,87 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc \
+            libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+
+      # The staleness gate. A PR that lets a high-volatility section age out
+      # fails here rather than shipping a PDF that overstates its own currency.
+      - name: Verification gate
+        run: python3 build/verify.py
+
+      - name: Build
+        run: |
+          python3 build/build.py
+          python3 build/impose.py dist/zine-reading.pdf dist/zine-booklet.pdf
+
+      - name: Page count
+        run: python3 build/impose.py --check dist/zine-reading.pdf
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zine-${{ github.sha }}
+          path: |
+            dist/zine-reading.pdf
+            dist/zine-booklet.pdf
+            dist/zine.md
+          retention-days: 90
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            **/zine-reading.pdf
+            **/zine-booklet.pdf
+          body: |
+            Print-ready. `zine-booklet.pdf` is imposed for saddle-stitch:
+            print duplex, flip on short edge, 100% scale, fold once, staple.
