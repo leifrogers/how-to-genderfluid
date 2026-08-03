@@ -54,7 +54,15 @@ def fmt(src: dict) -> str:
     # Mark the sources a clerk, lawyer, or HR department will actually accept.
     # A leading glyph rather than bold: bold would nest inside the italic
     # title and produce ambiguous *** runs.
-    if src.get("kind") in ("primary", "agency"):
+    #
+    # An archived source gets the hollow diamond instead. It was that tier
+    # when it was published and is not that tier now: nobody at a counter
+    # will accept a Wayback capture as current policy. Saying so in the
+    # glyph matters more than usual here, because the reason these pages
+    # are archived rather than live is that agencies removed them.
+    if src.get("archived"):
+        line = "◇ " + line
+    elif src.get("kind") in ("primary", "agency"):
         line = "◆ " + line
     out = line
     if src.get("note"):
