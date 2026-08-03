@@ -14,6 +14,11 @@
 #   author    optional, for studies
 #   publisher organization
 #   url       checked weekly; omit only for things with no stable URL
+#   archived  capture date, when the publisher has taken the page down and
+#             `url` points at a Wayback capture instead. Prints ◇ rather than
+#             ◆ — it was an accepted source when published and is not one
+#             now. Set `original_url` to the dead address alongside it.
+#   original_url  the address the page used to live at, for the record
 #   kind      primary | agency | advocacy | study | press | community
 #   date      date of the source itself (publication / enactment / decision)
 #   accessed  when a human last actually opened it and read it
@@ -272,22 +277,31 @@ sources:
   - id: selina-s
     title: Selina S. v. Driscoll, EEOC Appeal No. 2025003976
     publisher: Equal Employment Opportunity Commission
-    url: https://www.eeoc.gov/federal-sector/decisions
+    url: https://www.eeoc.gov/federal-sector/appellate-decisions
     kind: primary
     date: 2026-02-26
-    accessed: 2026-07-30
+    accessed: 2026-08-03
     sections: [07-documents]
-    note: 2-1, Commissioner Kotagal dissenting.
+    note: >-
+      2-1, Commissioner Kotagal dissenting. The Commission had not posted the
+      full text at /decisions/2025003976.txt as of 2026-08-03 and the Wayback
+      Machine holds no capture of it, so this links the appellate decisions
+      index — search it by appeal number. If you need the decision itself for
+      a filing, request it from the Commission rather than citing the index.
 
   - id: lusardi
     title: Lusardi v. Department of the Army, EEOC Appeal No. 0120133395
     publisher: Equal Employment Opportunity Commission
-    url: https://www.eeoc.gov/federal-sector/decisions
+    url: https://www.eeoc.gov/decisions/0120133395.txt
     kind: primary
     date: 2015-04-01
-    accessed: 2026-07-30
+    accessed: 2026-08-03
     sections: [07-documents]
-    note: The decision Selina S. overturned. Worth reading alongside it.
+    note: >-
+      The decision Selina S. overturned. Worth reading alongside it. This is
+      the full text direct from the Commission: federal sector decisions are
+      addressable by appeal number at /decisions/<number>.txt, which is worth
+      knowing, because the index will not get you to a specific case.
 
   - id: nwlc-restrooms
     title: Title VII Protects Transgender Workers' Access to Restrooms
@@ -390,11 +404,22 @@ sources:
   - id: tsa-gender
     title: Transgender, Non-Binary, and Gender Nonconforming Passengers
     publisher: Transportation Security Administration
-    url: https://www.tsa.gov/travel/tsa-cares/gender-diversity/transgendernon-binarygender-nonconforming
+    url: https://web.archive.org/web/20250122032010/https://www.tsa.gov/travel/tsa-cares/gender-diversity/transgendernon-binarygender-nonconforming
+    original_url: https://www.tsa.gov/travel/tsa-cares/gender-diversity/transgendernon-binarygender-nonconforming
+    archived: 2025-01-22
     kind: agency
-    accessed: 2026-07-30
+    date: 2025-01-22
+    accessed: 2026-08-03
     sections: [10-public]
-    note: TSA's own description of scanner procedure, pat-downs, and PreCheck.
+    note: >-
+      TSA's own description of scanner procedure, pat-downs, and PreCheck.
+      The live page now returns 404. It was captured intact on 2025-01-22,
+      was returning 403 by 2025-02-01, and has not come back — twelve days
+      between the last good capture and EO 14168. Linked to the archive
+      because what it describes is still what happens at the checkpoint,
+      and because an agency deleting its own guidance is itself something
+      a traveler should know. Do not expect an officer to accept a Wayback
+      link as policy.
 
   - id: refuge-restrooms
     title: Crowdsourced all-gender restroom locations

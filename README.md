@@ -171,6 +171,35 @@ the tier that fails CI when unreachable — they're what a clerk, a lawyer, or a
 HR department will actually accept. `press` is listed only where it's the sole
 public record of something.
 
+### When a source is removed rather than moved
+
+Federal LGBTQ guidance is being taken down, not relocated. When the publisher
+has deleted its own page, don't drop the citation — point `url` at a Wayback
+capture and add two fields:
+
+```yaml
+    url: https://web.archive.org/web/20250122032010/https://www.tsa.gov/...
+    original_url: https://www.tsa.gov/...      # the dead address, for the record
+    archived: 2025-01-22                       # the capture date
+    date: 2025-01-22
+```
+
+`archived` makes the entry print with a hollow **◇** instead of a filled ◆, and
+the difference is load-bearing: the page was an accepted source when it was
+published and is not one now, because nobody at a counter will take a Wayback
+link as current policy. Both glyphs are explained to the reader in the SOURCES
+preamble — if you add a third, explain it there too.
+
+Say in the `note` what happened and when. Find the last good capture with the
+CDX index, which also dates the removal:
+
+```bash
+curl -s "http://web.archive.org/cdx/search/cdx?url=EXAMPLE.GOV/PATH&output=json&fl=timestamp,statuscode&collapse=digest"
+```
+
+The transition from `200` to `403`/`404` in that list is the date the page came
+down, and it is often the most citable fact in the entry.
+
 ---
 
 ## Page count
