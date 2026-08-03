@@ -1,0 +1,35 @@
+How to Genderfluid — a working manual
+Copyright (c) 2026 the contributors to this repository
+
+Licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License (CC BY-NC-SA 4.0).
+
+Full legal code:  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+Plain summary:    https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+In short: copy it, print it, translate it, adapt it, hand it out. Credit it.
+Don't sell it. License what you make from it the same way.
+
+
+ADDITIONAL PERMISSION FROM THE LICENSOR
+
+The NonCommercial term is here to stop this being sold, not to stop it being
+printed. So, explicitly, and beyond what the license itself grants:
+
+  Print shops, copy centers, libraries, clinics, and mutual aid groups may
+  charge for the materials and labor of producing physical copies of this
+  work. Recovering the cost of paper, toner, and time is not a commercial
+  use for the purposes of this grant.
+
+Nobody should have to email the author before running forty copies.
+
+
+WHAT IS AND ISN'T COVERED
+
+Covered: the text in content/, the build tooling in build/, the stylesheets in
+style/, and the assembled outputs in dist/.
+
+Not covered: the sources cited in sources/sources.yml. Those belong to the
+organizations that published them and are linked, not reproduced. Statutes,
+court orders, and agency guidance are generally public documents in their own
+right — check the publisher before republishing one.

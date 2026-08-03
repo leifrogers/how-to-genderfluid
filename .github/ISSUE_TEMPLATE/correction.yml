@@ -1,0 +1,97 @@
+name: Correction — a claim is wrong or has gone stale
+description: Report a claim that no longer matches its source, or never did.
+title: "[correction] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **You do not need to attach your name to this.** GitHub's *Keep my
+        email address private* setting, a throwaway account, or an email to
+        leif@leifrogers.com all work. See
+        [CONTRIBUTING.md](https://github.com/leifrogers/how-to-genderfluid/blob/main/CONTRIBUTING.md).
+
+        A correction is actionable when it comes with a source and a date.
+        Without those it is a hunch, and a hunch cannot be verified before
+        it ships to someone standing at a counter.
+
+  - type: input
+    id: section
+    attributes:
+      label: Which section
+      description: Section number, heading, or the file in content/.
+      placeholder: "7 — Documents & systems"
+    validations:
+      required: true
+
+  - type: textarea
+    id: claim
+    attributes:
+      label: What the zine currently says
+      description: Quote it, so there is no ambiguity about which sentence.
+    validations:
+      required: true
+
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct instead
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: >-
+        URL. Primary or agency sources are strongly preferred — the statute,
+        the court order, the agency's own page. That is the tier a clerk, a
+        lawyer, or an HR department will accept.
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: input
+    id: source-date
+    attributes:
+      label: Date on the source
+      description: >-
+        When the source itself was published, enacted, or decided — not when
+        you read it. ISO format. If it carries no date, write "undated" and
+        say where you looked.
+      placeholder: "2026-06-16"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of source
+      options:
+        - primary — statute, court order, regulation
+        - agency — a government agency's own guidance
+        - advocacy — MAP, Lambda Legal, ACLU, A4TE
+        - study — peer-reviewed or clinical
+        - press — only public record of the thing
+        - community — lived-experience report
+    validations:
+      required: true
+
+  - type: textarea
+    id: stakes
+    attributes:
+      label: Who this could hurt, if you know
+      description: >-
+        Optional, and worth a sentence when it applies. A stale claim that
+        sends someone to the wrong office wastes an afternoon; one that sends
+        them into a room they aren't safe in is a different priority.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: Credit me by handle in CHANGELOG.md. Leave this unchecked and the fix lands unattributed.
+          required: false

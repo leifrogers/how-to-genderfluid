@@ -99,7 +99,11 @@ build/
   build.py        assemble → pandoc → HTML → WeasyPrint → PDF
   impose.py       saddle-stitch imposition
   linkcheck.py    URL monitoring
-metadata.yml      title, edition, trim
+metadata.yml      title, edition, trim, license, repo, contact
+CONTRIBUTING.md   how to help, and how to help without a public trail
+CHANGELOG.md      the correction log — every re-verification pass, dated
+CODE_OF_CONDUCT.md
+LICENSE           CC BY-NC-SA 4.0 + explicit print-shop permission
 ```
 
 ---
@@ -134,8 +138,15 @@ only checks that you claimed to look. Nothing can check that you did.
 `{{SOURCES}}` token is replaced at build time from `sources/sources.yml`.
 
 **Tokens** expanded at build: `{{SOURCES}}`, `{{VERIFIED_DATE}}`,
-`{{EDITION}}`, `{{TITLE}}`. An unexpanded token fails the build rather than
-printing braces.
+`{{VERIFIED_ISO}}`, `{{EDITION}}`, `{{TITLE}}`, `{{LICENSE}}`, `{{REPO}}`,
+`{{CONTACT}}`. An unexpanded token fails the build rather than printing braces,
+and a token whose `metadata.yml` value is empty fails it too — an empty
+expansion is how you ship a colophon reading "Corrections: ".
+
+**Never hand-type a date into the prose.** The colophon once carried a literal
+`[07-30-20226]` next to a `{{VERIFIED_DATE}}` token — five digits, in the one
+field the whole document's credibility rests on. Dates come from front matter
+through tokens, so the site and both PDFs cannot disagree.
 
 ---
 
@@ -191,11 +202,37 @@ staleness, and opens an issue if either needs a person.
 
 ---
 
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md), and read its first section before its
+second. Git commits carry a name and an email, and the contributor graph is
+public and permanently indexed — asking trans people to attach that to a trans
+resource repo, in a document that argues selective disclosure is a safety
+practice, is a contradiction the repo should not make readers notice on their
+own. Private-email setting, throwaway accounts, issue-only contributions, and
+an email route that needs no account are all documented and all supported.
+
+Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Corrections land in
+[CHANGELOG.md](CHANGELOG.md), credited by handle only if the contributor asks.
+
+**Still to do on the GitHub side, and not doable from this repo:** turn on
+branch protection with required review on `main`, so a bad-faith pull request
+against a trans resource cannot land unreviewed.
+
+---
+
 ## License
 
-`metadata.yml` currently declares CC BY-NC-SA 4.0 — pick deliberately before
-first release and add the actual `LICENSE` file. For a harm-reduction zine the
-usual argument is that the text should be as freely copyable as possible,
-including commercially, so that a clinic or a mutual aid group can print a
-hundred without asking. That argues for CC BY-SA over BY-NC-SA. Your call, but
-make it a decision rather than a default.
+CC BY-NC-SA 4.0. See [LICENSE](LICENSE).
+
+The usual objection to NC on a harm-reduction document is that it can block a
+print shop from charging for copies, which blocks the case the zine's own
+distribution plan depends on. `LICENSE` answers that directly: an explicit
+grant from the licensor letting print shops, copy centers, libraries, clinics,
+and mutual aid groups charge for materials and labor. Nobody has to email
+anyone before running forty copies.
+
+The license is stated in three places on purpose — `LICENSE`, the printed
+colophon, and the web footer. A print reader never sees a repo file, and the
+instruction to copy the thing is worthless if permission to copy it only exists
+somewhere they can't look.

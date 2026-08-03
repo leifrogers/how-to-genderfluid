@@ -55,6 +55,11 @@ def strip_front_matter(text: str) -> str:
     return FRONT_MATTER.sub("", text, count=1)
 
 
+def bare_url(url: object) -> str:
+    """github.com/x/y — what you'd read aloud, and what fits a printed line."""
+    return re.sub(r"^https?://", "", str(url or "")).rstrip("/")
+
+
 def assemble(verified_floor: str) -> str:
     """Concatenate content files in filename order, expanding tokens."""
     meta = yaml.safe_load(META.read_text(encoding="utf-8"))
@@ -74,7 +79,22 @@ def assemble(verified_floor: str) -> str:
         "{{VERIFIED_ISO}}": verified_floor,
         "{{EDITION}}": str(meta.get("edition", "")),
         "{{TITLE}}": str(meta.get("title", "")),
+        "{{LICENSE}}": str(meta.get("license", "")),
+        # Printed, not clicked. A bare host reads better on paper and is
+        # still copyable from the web page.
+        "{{REPO}}": bare_url(meta.get("repo", "")),
+        "{{CONTACT}}": str(meta.get("contact", "")),
     }
+
+    # An empty value would silently print "Corrections: ." — the same class of
+    # failure as a malformed date, and just as load-bearing.
+    used = {t for t in tokens if t in body}
+    blank = sorted(t for t in used if not tokens[t].strip())
+    if blank:
+        raise SystemExit(
+            f"metadata.yml is missing values for tokens used in content: {blank}"
+        )
+
     for token, value in tokens.items():
         body = body.replace(token, value)
 
@@ -156,20 +176,26 @@ def configure_weasyprint_library_path() -> None:
 
 # Web-only chrome. The PDFs are siblings of index.html in dist/, so these are
 # plain relative hrefs — they work on Pages and off a local file:// dist too.
+#
+# Labelled by purpose, not by format. The booklet PDF is imposed for saddle
+# stitch — its page order is [N-1, 0], [1, N-2], so a screen reader walking it
+# linearly reads the zine scrambled. This page is the accessible artifact and
+# has to say so, rather than sitting in a row of three equal-looking options.
 DOWNLOADS = [
-    ("zine-booklet.pdf", "Booklet PDF",
-     "imposed 2-up on letter — print duplex, flip on short edge, fold once, "
-     "staple the spine twice. This is the one you print."),
-    ("zine-reading.pdf", "Reading PDF",
-     "half-letter, sequential pages — for screen, or single-sided printing."),
+    ("zine-booklet.pdf", "Print duplex and staple",
+     "Imposed 2-up on letter. Print double-sided, flip on the short edge, "
+     "100% scale. Fold once, staple the spine twice. This is the one you print."),
+    ("zine-reading.pdf", "Print single-sided",
+     "Half-letter, pages in reading order. Also the better PDF to read on a "
+     "screen, though the web page above is better still."),
 ]
 
 
 def downloads_bar() -> str:
     """Compact strip above the cover, for someone who came here to print it."""
     links = "\n".join(f'<a href="{href}">{label}</a>' for href, label, _ in DOWNLOADS)
-    return f"""<nav class="downloads" aria-label="Download the printable zine">
-<span class="downloads-label">Print it:</span>
+    return f"""<nav class="downloads" aria-label="Read or print this zine">
+<span class="downloads-label">You are reading the accessible version.</span>
 {links}
 </nav>"""
 
@@ -180,6 +206,19 @@ def site_footer(meta: dict) -> str:
         for href, label, note in DOWNLOADS
     )
     repo = str(meta.get("repo", "")).strip()
+    contact = str(meta.get("contact", "")).strip()
+
+    # The no-account route. Everything else in this block asks a trans person
+    # to attach a permanent, indexed, non-retractable public record to a trans
+    # resource repo — which is the opposite of what §8 of the zine advises.
+    anon_route = (
+        f"""If you would rather send a correction with no account at all,
+email <a href="mailto:{contact}">{contact}</a>. It will be applied without
+attribution unless you ask for credit."""
+        if contact else
+        """Opening an issue is a complete contribution on its own — no pull
+request, no commit, no name in the history."""
+    )
     repo_block = f"""<h3>Where this comes from</h3>
 <p><a href="{repo}">Source on GitHub</a> — markdown in, printable booklet out.
 Every section declares when it was last checked against a live source and how
@@ -201,12 +240,36 @@ accept.</li>
 merely current is not the same as a section that is right.</li>
 <li><strong>Print a stack and leave it somewhere.</strong> A clinic, a shop
 counter, a bathroom, a table at a meeting. That is the distribution plan.</li>
-</ul>""" if repo else ""
+</ul>
+<h3>Contributing without a public trail</h3>
+<p>Everything above can be done without your name attached to it. Git records a
+name and an email on every commit, and the contributor graph is public,
+indexed, and not meaningfully retractable — so turn on GitHub's <em>Keep my
+email address private</em> setting before your first push and it will
+substitute a <code>users.noreply</code> address. A throwaway account is fine
+and nobody will ask. {anon_route}</p>
+<p>Section 8 of this zine argues that selective disclosure is a safety
+practice. It would be strange to run the repository on any other terms.</p>""" if repo else ""
+
+    license_name = str(meta.get("license", "")).strip()
+    license_url = str(meta.get("license_url", "")).strip()
+    license_link = (
+        f'<a href="{license_url}">{license_name}</a>' if license_url else license_name
+    )
+    license_block = f"""<h3>Print it, copy it, hand it out</h3>
+<p>Licensed {license_link}. Copy, print, translate, and adapt it for
+non-commercial use, with credit, releasing what you make under the same terms.
+Print shops and copy centers have explicit permission to charge for materials
+and labor — nobody should have to ask permission to run forty copies.</p>""" if license_name else ""
+
     return f"""<footer class="colophon-web">
 <h2>Take it with you</h2>
+<p>This web page is the accessible version: it reflows, it works with a screen
+reader, and it needs no app. The PDFs below are for putting it on paper.</p>
 <ul class="downloads-list">
 {items}
 </ul>
+{license_block}
 {repo_block}
 </footer>"""
 

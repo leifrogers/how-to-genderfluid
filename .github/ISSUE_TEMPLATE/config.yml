@@ -1,0 +1,10 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Send a correction with no account at all
+    url: mailto:leif@leifrogers.com
+    about: >-
+      Contributing to a trans resource should not cost you a permanent public
+      record. Email it. Applied without attribution unless you ask for credit.
+  - name: How to contribute without a public trail
+    url: https://github.com/leifrogers/how-to-genderfluid/blob/main/CONTRIBUTING.md
+    about: Private-email setting, throwaway accounts, and what actually helps.
