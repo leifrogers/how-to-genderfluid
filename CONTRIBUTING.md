@@ -63,7 +63,9 @@ document rests on it.
 
 Weekly CI catches dead links. It cannot catch a page that still returns 200 and
 now says something different, and a moved policy page usually means the policy
-moved too. That one needs a person. Open an issue.
+moved too. That one needs a person. Open an issue — the **Correction** template
+asks for the source, its date, and its kind, which is what makes a report
+actionable rather than a thing somebody has to go re-derive.
 
 ### 3. Add a source
 

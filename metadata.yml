@@ -13,3 +13,10 @@ repo: "https://github.com/leifrogers/how-to-genderfluid"
 # Where a correction can arrive without a GitHub account, and therefore
 # without a permanent public record attached to a trans resource repo.
 contact: "leif@leifrogers.com"
+#
+# NOTE: this file feeds the built zine only. `repo` and `contact` are also
+# written out longhand in CONTRIBUTING.md, CODE_OF_CONDUCT.md, and
+# .github/ISSUE_TEMPLATE/ — GitHub renders those as plain files and never
+# sees the build. Changing either value here means grepping for the old one:
+#     grep -rn "leif@leifrogers.com\|leifrogers/how-to-genderfluid" \
+#       --exclude-dir=dist --exclude-dir=.git .
