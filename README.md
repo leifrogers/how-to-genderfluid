@@ -71,10 +71,16 @@ Outputs land in `dist/`:
 
 | file | what it is |
 |:--|:--|
-| `index.html` | web version, single page, phone-first — links to both PDFs and to the repo (`repo:` in `metadata.yml`) |
-| `zine-reading.pdf` | half-letter, sequential pages — for screen or single-sided |
+| `index.html` | **the accessible artifact.** Single page, phone-first, reflows, works with a screen reader, needs no app. Carries the license, the contribution note, and links to both PDFs |
+| `zine-reading.pdf` | half-letter, pages in reading order — single-sided printing, or reading on a screen |
 | `zine-booklet.pdf` | imposed 2-up on letter — **this is the one you print** |
 | `zine.md` | everything concatenated, if you want one file |
+
+These are not four equal options and shouldn't be offered as such. The booklet
+PDF's page order is `[N-1, 0]`, `[1, N-2]` and so on, because that is what
+saddle stitch requires — a screen reader walking it linearly reads the zine
+scrambled. Point people at the web page; point printers at the booklet. The
+site labels the routes by purpose for the same reason.
 
 **Printing:** `zine-booklet.pdf`, duplex, **flip on short edge**, scale 100% /
 actual size. Fold the stack once, staple the spine twice. If facing pages come
@@ -99,7 +105,11 @@ build/
   build.py        assemble → pandoc → HTML → WeasyPrint → PDF
   impose.py       saddle-stitch imposition
   linkcheck.py    URL monitoring
-metadata.yml      title, edition, trim, license, repo, contact
+.github/
+  workflows/      build + Pages deploy; weekly source check
+  ISSUE_TEMPLATE/ correction form — requires a source and its date
+metadata.yml      title, subtitle, tagline, edition, trim,
+                  license, license_url, repo, contact
 CONTRIBUTING.md   how to help, and how to help without a public trail
 CHANGELOG.md      the correction log — every re-verification pass, dated
 CODE_OF_CONDUCT.md
@@ -132,6 +142,10 @@ locked door.
 
 **Do not bump a `verified:` date without re-reading the sources.** The gate
 only checks that you claimed to look. Nothing can check that you did.
+
+**Every re-verification gets a `CHANGELOG.md` entry**, including the ones where
+nothing had changed. A gate nobody can see the output of is indistinguishable
+from no gate; "re-checked, no change" is the entry that proves it runs.
 
 **The bibliography is generated.** Don't hand-edit the list in
 `content/91-sources.md` — the hand-written preamble there is kept, and the
@@ -198,7 +212,13 @@ would need reprinting on its own schedule anyway.
 Pages deploy on `main`; attaches both PDFs to any tag you push as a release.
 
 `sources.yml` — Mondays, 13:00 UTC. Checks every URL and every section's
-staleness, and opens an issue if either needs a person.
+staleness, and opens an issue labelled `sources` if either needs a person.
+
+Incoming corrections come through `.github/ISSUE_TEMPLATE/correction.yml`,
+which makes the source URL, the source's own date, and its kind required
+fields. Without those a correction is a hunch, and a hunch can't be verified
+before it ships to someone standing at a counter. The template labels its
+issues `correction`; both labels should exist in the repo before launch.
 
 ---
 
@@ -215,9 +235,44 @@ an email route that needs no account are all documented and all supported.
 Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Corrections land in
 [CHANGELOG.md](CHANGELOG.md), credited by handle only if the contributor asks.
 
-**Still to do on the GitHub side, and not doable from this repo:** turn on
-branch protection with required review on `main`, so a bad-faith pull request
-against a trans resource cannot land unreviewed.
+### Repository settings — not doable from this repo
+
+None of this is in version control, so it's written down here instead. A
+bad-faith pull request cannot land regardless of any of it — outside
+contributors have no write access and merging is a maintainer's click. What
+these settings actually protect is the audit trail and the publish path.
+
+**Branch ruleset on `main`:** restrict deletions; block force pushes; require a
+pull request with **0 required approvals**; require the `build` status check
+and require branches to be up to date; require linear history; require
+conversation resolution.
+
+- *Zero approvals, not one.* You cannot approve your own pull request. With a
+  single maintainer, requiring one approval either locks you out or trains you
+  to bypass the rule on every merge. Zero still forces the PR and still runs
+  the gate.
+- *Leave admin bypass available.* If a crisis line number is wrong, the correct
+  response is to fix it in ninety seconds. The escape hatch existing is not the
+  risk; using it routinely is.
+- *Do not require signed commits.* It is the right setting almost everywhere
+  and the wrong one here — it would oblige a throwaway account to set up commit
+  signing, which quietly undoes the anonymous contribution route above.
+- *Require branches to be up to date* is what catches a pull request opened
+  today and merged in seven weeks, whose section aged out in between.
+
+**Tag ruleset on `v*`:** restrict updates and deletions. A tag is an edition —
+`build.yml` attaches both PDFs to it. An unprotected tag can be moved, and then
+`v1` is a different document with different claims under the same name.
+
+**Actions → General:** set fork pull request workflows to *require approval for
+all outside collaborators*, and default `GITHUB_TOKEN` permissions to
+read-only. **Never change `build.yml`'s trigger from `pull_request` to
+`pull_request_target`** — the first runs fork code with a read-only token and
+no secrets, the second hands it write access to this repository.
+
+**Environments → `github-pages`:** confirm deployment is restricted to `main`.
+The deploy job already guards on `github.ref`; the environment rule is what
+holds if a workflow is ever edited.
 
 ---
 
